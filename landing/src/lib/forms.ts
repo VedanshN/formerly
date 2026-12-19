@@ -54,7 +54,7 @@ export class UnauthorizedError extends Error {
 
 function getApiUrl(): string {
   const configured = import.meta.env.VITE_API_URL?.trim()
-  return configured || 'http://localhost:3000/api/generate-form'
+  return configured || '/api/generate-form'
 }
 
 export async function generateFormStructure(prompt: string): Promise<GeneratedFormData> {

@@ -12,7 +12,7 @@ const STEPS = [
     num: '02',
     title: 'Describe Your Form',
     body: 'Type a plain-English prompt into the generator. Be as specific or vague as you want — the AI infers structure, question types, and answer options.',
-    detail: 'gpt-4o-mini · JSON schema',
+    detail: 'gemini-3-flash-preview · JSON schema',
   },
   {
     num: '03',

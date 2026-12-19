@@ -9,9 +9,9 @@ This document defines the scope, architecture, and step-by-step migration proced
 - **Decision:** Remove the Chrome/Firefox MV3 browser extension (`extension/`) entirely.
 - **Reason:** Avoid maintaining separate browser extension OAuth configurations, store listings, and cross-browser polyfills in favor of a single web-only architecture using one standard Google OAuth Web Application client.
 - **Target Architecture:**
-  - `landing/` — Single-page React web app containing **both** the marketing landing page and the interactive Form Generator UI (sign in with Google → enter prompt → generate Google Form → open form in new tab).
-  - `backend/` — Express API proxy (`POST /api/generate-form`) that calls OpenAI `gpt-4o-mini` and returns structured form JSON.
+  - `landing/` — Single Vercel deployment containing the React web app (marketing + interactive Form Generator UI) **and** the serverless API route (`landing/api/generate-form.js`).
   - `extension/` — **Deleted**.
+  - `backend/` — **Deleted** (merged into `landing/api/generate-form.js`).
 
 > [!IMPORTANT]
 > Do not delete `landing/public/googleb986cbd14b049ab6.html` or the `google-site-verification` meta tag in `landing/index.html`. These are used for Google domain verification.
@@ -123,7 +123,11 @@ Replace both `getTokenChrome` and `getTokenFirefox` with **Google Identity Servi
 ### Required Environment Variables (`landing/.env` & `landing/.env.example`)
 ```env
 VITE_GOOGLE_CLIENT_ID=YOUR_WEB_APP_OAUTH_CLIENT_ID.apps.googleusercontent.com
-VITE_API_URL=http://localhost:3000/api/generate-form
+# Optional override; defaults to same-origin /api/generate-form
+# VITE_API_URL=/api/generate-form
+
+# Server-side only (set in Vercel Project Settings — never prefix with VITE_)
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
 ---
@@ -176,7 +180,7 @@ VITE_API_URL=http://localhost:3000/api/generate-form
 
 ## 6. Known Caveats & Out-of-Scope Notes
 
-- **Do not commit secrets:** Never commit `OPENAI_API_KEY`, `.env`, or production OAuth client credentials.
+- **Do not commit secrets:** Never commit `GEMINI_API_KEY`, `.env`, or production OAuth client credentials.
 - **No quiz grading yet:** `UseCases.tsx` currently mentions `"auto-graded quiz format"`, but neither `backend/server.js` nor `buildBatchUpdates()` implements Google Forms quiz settings. Do not promise quiz auto-grading unless implemented.
 - **Popup blockers:** Calling `window.open()` after async `fetch` calls can be blocked by browsers. Always render the returned `editUrl` as a visible clickable `<a>` link in the success state.
 - **No backend token storage:** Keep the current stateless design — the browser talks directly to `forms.googleapis.com` with the user's short-lived GIS access token.
