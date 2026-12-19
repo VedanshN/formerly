@@ -95,8 +95,9 @@ export default async function handler(req, res) {
   })
 
   try {
+    const model = process.env.GEMINI_MODEL?.trim() || 'gemini-3.6-flash'
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model,
       contents: prompt.trim(),
       config: {
         systemInstruction: SYSTEM_PROMPT,
