@@ -67,7 +67,18 @@ export async function generateFormStructure(prompt: string): Promise<GeneratedFo
   })
 
   if (!response.ok) {
-    throw new Error(`Backend error: ${response.status}`)
+    let message = `Backend error: ${response.status}`
+    try {
+      const errBody = (await response.json()) as { error?: string; details?: string }
+      if (errBody.details) {
+        message = `${errBody.error || 'Error'}: ${errBody.details}`
+      } else if (errBody.error) {
+        message = errBody.error
+      }
+    } catch {
+      // keep default status message
+    }
+    throw new Error(message)
   }
 
   return (await response.json()) as GeneratedFormData

@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai'
+import { GoogleGenAI } from '@google/genai'
 
 const SYSTEM_PROMPT = `You are an expert Google Forms creator. The user will give you a prompt explaining the form they need.
 
@@ -9,27 +9,27 @@ Return ONLY valid JSON matching the required schema:
 - Provide 'description' on a question item ONLY when type is 'SECTION_HEADER'.`
 
 const FORM_RESPONSE_SCHEMA = {
-  type: Type.OBJECT,
+  type: 'object',
   properties: {
     title: {
-      type: Type.STRING,
+      type: 'string',
       description: 'The title of the Google Form.',
     },
     description: {
-      type: Type.STRING,
+      type: 'string',
       description: 'The description of the Google Form.',
     },
     questions: {
-      type: Type.ARRAY,
+      type: 'array',
       items: {
-        type: Type.OBJECT,
+        type: 'object',
         properties: {
           title: {
-            type: Type.STRING,
+            type: 'string',
             description: 'The question text (or Section Title if type is SECTION_HEADER).',
           },
           type: {
-            type: Type.STRING,
+            type: 'string',
             enum: [
               'SHORT_ANSWER',
               'PARAGRAPH',
@@ -41,21 +41,21 @@ const FORM_RESPONSE_SCHEMA = {
             ],
           },
           options: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
+            type: 'array',
+            items: { type: 'string' },
             description: 'Choices for MULTIPLE_CHOICE, CHECKBOXES, or DROPDOWN questions.',
           },
           scale: {
-            type: Type.OBJECT,
+            type: 'object',
             properties: {
-              low: { type: Type.INTEGER, description: 'Must be 0 or 1.' },
-              high: { type: Type.INTEGER, description: 'Must be between 2 and 10.' },
-              lowLabel: { type: Type.STRING },
-              highLabel: { type: Type.STRING },
+              low: { type: 'integer', minimum: 0, maximum: 1, description: 'Must be 0 or 1.' },
+              high: { type: 'integer', minimum: 2, maximum: 10, description: 'Must be between 2 and 10.' },
+              lowLabel: { type: 'string' },
+              highLabel: { type: 'string' },
             },
           },
           description: {
-            type: Type.STRING,
+            type: 'string',
             description: 'Optional description only when type is SECTION_HEADER.',
           },
         },
@@ -109,6 +109,9 @@ export default async function handler(req, res) {
     return res.status(200).json(parsedResponse)
   } catch (error) {
     console.error('Gemini error:', error)
-    return res.status(500).json({ error: 'Failed to generate form data' })
+    return res.status(500).json({
+      error: 'Failed to generate form data',
+      details: error instanceof Error ? error.message : String(error),
+    })
   }
 }
