@@ -17,13 +17,8 @@ export default function Navbar() {
           <span className="navbar__logo-mark">F</span>
           <span className="navbar__logo-text">ormerly</span>
         </div>
-        <a
-          href="https://chrome.google.com/webstore"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="navbar__cta"
-        >
-          Get Extension
+        <a href="#app" className="navbar__cta">
+          Open App
         </a>
       </div>
     </nav>

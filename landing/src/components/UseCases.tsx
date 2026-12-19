@@ -4,7 +4,7 @@ const CASES = [
   {
     role: 'Teacher',
     prompt: '"Quiz on Chapter 4 of To Kill a Mockingbird — 5 multiple-choice questions, 2 paragraph answers"',
-    result: '7 questions, auto-graded quiz format',
+    result: '7 structured questions, ready to customize',
   },
   {
     role: 'HR Manager',
@@ -48,13 +48,8 @@ export default function UseCases() {
           <p className="usecases__cta-text">
             Whatever your form, Formerly builds it in the time it takes<br />to type one sentence.
           </p>
-          <a
-            href="https://chrome.google.com/webstore"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="usecases__cta-btn"
-          >
-            Add to Chrome — it's free <span>→</span>
+          <a href="#app" className="usecases__cta-btn">
+            Try Formerly — it&apos;s free <span>→</span>
           </a>
         </div>
       </div>

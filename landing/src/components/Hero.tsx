@@ -10,7 +10,6 @@ const PROMPTS = [
 ]
 
 function useTypewriter(texts: string[], speed = 42, pause = 2200) {
-  const [display, setDisplay] = useState('')
   const [textIdx, setTextIdx] = useState(0)
   const [charIdx, setCharIdx] = useState(0)
   const [deleting, setDeleting] = useState(false)
@@ -26,15 +25,16 @@ function useTypewriter(texts: string[], speed = 42, pause = 2200) {
     } else if (deleting && charIdx > 0) {
       timeout = setTimeout(() => setCharIdx(i => i - 1), speed / 2)
     } else {
-      setDeleting(false)
-      setTextIdx(i => (i + 1) % texts.length)
+      timeout = setTimeout(() => {
+        setDeleting(false)
+        setTextIdx(i => (i + 1) % texts.length)
+      }, 0)
     }
 
-    setDisplay(current.slice(0, charIdx))
     return () => clearTimeout(timeout)
   }, [charIdx, deleting, textIdx, texts, speed, pause])
 
-  return display
+  return texts[textIdx].slice(0, charIdx)
 }
 
 export default function Hero() {
@@ -62,7 +62,7 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__eyebrow">
-          <span className="label">Chrome Extension</span>
+          <span className="label">Web App</span>
           <span className="hero__eyebrow-sep">—</span>
           <span className="hero__eyebrow-sub">Google Forms, automated</span>
         </div>
@@ -92,16 +92,11 @@ export default function Hero() {
         </div>
 
         <div className="hero__actions">
-          <a
-            href="https://chrome.google.com/webstore"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero__btn-primary"
-          >
-            Add to Chrome
+          <a href="#app" className="hero__btn-primary">
+            Try Formerly
             <span className="hero__btn-arrow">→</span>
           </a>
-          <span className="hero__note">Free · No account required · Uses your own Google Drive</span>
+          <span className="hero__note">Free · Sign in with Google · Uses your own Google Drive</span>
         </div>
       </div>
 

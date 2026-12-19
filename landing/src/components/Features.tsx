@@ -20,7 +20,7 @@ const FEATURES = [
   {
     icon: '🚫',
     title: 'No key needed',
-    body: 'Users don\'t need to sign up, manage API keys, or configure anything. Install, sign in, go.',
+    body: 'Users don\'t need to install anything, manage API keys, or configure settings. Open, sign in, go.',
   },
   {
     icon: '🛠️',

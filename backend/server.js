@@ -6,15 +6,19 @@ const { OpenAI } = require("openai");
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Allow requests from Chrome extensions, Firefox extensions, and localhost dev
+// Allow requests from configured production web origins and localhost dev
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (curl, Postman) or from extension/localhost origins
+    // Allow requests with no origin (curl, Postman), localhost dev, or configured origins
     if (
       !origin ||
-      origin.startsWith("chrome-extension://") ||
-      origin.startsWith("moz-extension://") ||
-      origin.startsWith("http://localhost")
+      origin.startsWith("http://localhost") ||
+      allowedOrigins.includes(origin)
     ) {
       callback(null, true);
     } else {

@@ -4,14 +4,14 @@ import './HowItWorks.css'
 const STEPS = [
   {
     num: '01',
-    title: 'Click & Sign In',
-    body: 'Open the extension from your Chrome toolbar. Sign in once with Google — we only ask for permission to manage your Forms.',
-    detail: 'chrome.identity.getAuthToken()',
+    title: 'Sign In with Google',
+    body: 'Click Sign In right on this page. Authenticate once with Google — we only ask for permission to create and edit your Forms.',
+    detail: 'accounts.google.com/gsi/client',
   },
   {
     num: '02',
     title: 'Describe Your Form',
-    body: 'Type a plain-English prompt into the popup. Be as specific or vague as you want — the AI infers structure, question types, and answer options.',
+    body: 'Type a plain-English prompt into the generator. Be as specific or vague as you want — the AI infers structure, question types, and answer options.',
     detail: 'gpt-4o-mini · JSON schema',
   },
   {
